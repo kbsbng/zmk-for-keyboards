@@ -13,8 +13,8 @@ The SVG updates automatically on push via the [Draw Keymap](.github/workflows/dr
 
 ## Display
 
-- **Left (central):** Built-in ZMK status screen (layer, battery, BT)
-- **Right (peripheral):** Custom P keycap logo with glitch effects + battery + BT status
+- **Left (central):** Custom 128x32 OLED status screen with USB/Bluetooth output, battery, active layer, and live `G` `A` `C` `S` modifier badges
+- **Right (peripheral):** Built-in ZMK status screen showing the Bluetooth link to the central half and the right-half battery
 
 ## Interactive Viewer
 
