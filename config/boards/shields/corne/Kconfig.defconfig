@@ -48,7 +48,7 @@ config CORNE_CUSTOM_DISPLAY
 	depends on !SHIELD_NICE_VIEW
 
 # OLED builds of the central half use the custom status screen with live
-# modifier indicators. nice!view builds keep the stock nice!view widget.
+# modifier and Caps Lock indicators. nice!view builds keep the stock nice!view widget.
 if SHIELD_CORNE_LEFT && ZMK_DISPLAY && !SHIELD_NICE_VIEW
 
 config CORNE_CUSTOM_DISPLAY
@@ -57,6 +57,11 @@ config CORNE_CUSTOM_DISPLAY
 choice ZMK_DISPLAY_STATUS_SCREEN
 	default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
 endchoice
+
+# Host Caps Lock state for the CAPS badge. This adds an LED output report to the
+# HID descriptor, so Bluetooth hosts must be re-paired once after enabling it.
+config ZMK_HID_INDICATORS
+	default y
 
 config ZMK_WIDGET_BATTERY_STATUS
 	default y
