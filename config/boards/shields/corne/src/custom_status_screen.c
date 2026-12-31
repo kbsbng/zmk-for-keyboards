@@ -58,16 +58,6 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 /* LED usages start at 1 (Num Lock), which is bit 0 of the LED report. */
 #define CAPS_LOCK_BIT BIT(HID_USAGE_LED_CAPS_LOCK - 1)
 
-/* The mono theme draws black on white, and the panel's inversion-on shows LVGL
- * black as lit pixels. CONFIG_ZMK_DISPLAY_INVERT swaps the theme's colors. */
-#if IS_ENABLED(CONFIG_ZMK_DISPLAY_INVERT)
-#define COLOR_FG lv_color_white()
-#define COLOR_BG lv_color_black()
-#else
-#define COLOR_FG lv_color_black()
-#define COLOR_BG lv_color_white()
-#endif
-
 static const char *const mod_names[MOD_INDICATOR_COUNT] = {"G", "A", "C", "S"};
 static const zmk_mod_flags_t mod_masks[MOD_INDICATOR_COUNT] = {
     MOD_LGUI | MOD_RGUI,
@@ -91,11 +81,11 @@ static zmk_mod_flags_t current_modifiers(void) {
 static void apply_badge_style(lv_obj_t *label, bool active) {
     if (active) {
         lv_obj_set_style_bg_opa(label, LV_OPA_COVER, LV_PART_MAIN);
-        lv_obj_set_style_bg_color(label, COLOR_FG, LV_PART_MAIN);
-        lv_obj_set_style_text_color(label, COLOR_BG, LV_PART_MAIN);
+        lv_obj_set_style_bg_color(label, lv_color_white(), LV_PART_MAIN);
+        lv_obj_set_style_text_color(label, lv_color_black(), LV_PART_MAIN);
     } else {
         lv_obj_set_style_bg_opa(label, LV_OPA_TRANSP, LV_PART_MAIN);
-        lv_obj_set_style_text_color(label, COLOR_FG, LV_PART_MAIN);
+        lv_obj_set_style_text_color(label, lv_color_white(), LV_PART_MAIN);
     }
 }
 

@@ -13,7 +13,7 @@ The SVG updates automatically on push via the [Draw Keymap](.github/workflows/dr
 
 ## Display
 
-- **Left (central):** Custom 128x32 OLED status screen with USB/Bluetooth output, battery, active layer, and live `G` `A` `C` `S` modifier badges, and a `CAPS` badge that follows the host's Caps Lock state (Bluetooth hosts must be [re-paired](https://zmk.dev/docs/features/bluetooth#refreshing-the-hid-descriptor) once after first flashing firmware with this badge)
+- **Left (central):** Custom 128x32 OLED status screen with USB/Bluetooth output, battery, active layer, live `G` `A` `C` `S` modifier badges, and a `CAPS` badge that follows the host's Caps Lock state. Bluetooth hosts must be [re-paired](https://zmk.dev/docs/features/bluetooth#refreshing-the-hid-descriptor) once after first flashing firmware with this badge.
 - **Right (peripheral):** Built-in ZMK status screen showing the Bluetooth link to the central half and the right-half battery
 
 ## Interactive Viewer
